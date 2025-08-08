@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cores principais do EDU PLATAFORMA - MODERNIZADAS -->
+    <color name="primary">#457D97</color>
+    <color name="primary_dark">#2E5A73</color>
+    <color name="primary_light">#6FA3C1</color>
+    <color name="secondary">#F4F8FA</color>
+    
+    <color name="colorPrimary">#457D97</color>
+    <color name="colorPrimaryDark">#2E5A73</color>
+    <color name="colorAccent">#4CAF50</color>
+    
+    <!-- Cores do tema EDU - ESTILO MODERNO -->
+    <color name="edu_primary">#457D97</color>
+    <color name="edu_primary_dark">#2E5A73</color>
+    <color name="edu_secondary">#F4F8FA</color>
+    <color name="edu_accent">#4CAF50</color>
+    <color name="edu_success">#4CAF50</color>
+    <color name="edu_danger">#E74C3C</color>
+    <color name="edu_warning">#F39C12</color>
+    
+    <!-- Cores de fundo - MODERNAS -->
+    <color name="edu_background">#F0F4F7</color>
+    <color name="edu_surface">#FFFFFF</color>
+    <color name="edu_surface_variant">#F8FAFC</color>
+    <color name="background_primary">#F0F4F7</color>
+    <color name="background_gradient_start">#457D97</color>
+    <color name="background_gradient_end">#2E5A73</color>
+    <color name="surface">#FFFFFF</color>
+    
+    <!-- Cores de texto - MELHORADAS -->
+    <color name="edu_text_primary">#2C3E50</color>
+    <color name="edu_text_secondary">#7F8C8D</color>
+    <color name="text_primary">#2C3E50</color>
+    <color name="text_secondary">#7F8C8D</color>
+    <color name="text_hint">#BDC3C7</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_on_surface">#2C3E50</color>
+    
+    <!-- Cores de status -->
+    <color name="success">#4CAF50</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="warning">#FF9800</color>
+    <color name="warning_orange">#FF9800</color>
+    <color name="error">#F44336</color>
+    <color name="danger_red">#F44336</color>
+    
+    <!-- Cores do sistema -->
+    <color name="accent">#FF9800</color>
+    <color name="accent_light">#FFF3E0</color>
+    <color name="info_background">#E3F2FD</color>
+    <color name="info_text">#1565C0</color>
+    
+    <!-- Cores azuis (compatibilidade) -->
+    <color name="primary_blue">#2196F3</color>
+    <color name="dark_blue">#1565C0</color>
+    <color name="light_blue">#E3F2FD</color>
+    
+    <!-- Cores padrão do Material Design -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    
+    <!-- Cores básicas -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Cores com transparência -->
+    <color name="overlay_light">#80FFFFFF</color>
+    <color name="overlay_dark">#80000000</color>
+    <color name="scanner_overlay">#AA000000</color>
+    
+    <!-- Cores cinza -->
+    <color name="gray_light">#F5F5F5</color>
+    <color name="gray_medium">#9E9E9E</color>
+    <color name="gray_dark">#424242</color>
+    <color name="neutral_gray">#9E9E9E</color>
+    
+    <!-- Cores específicas do scanner -->
+    <color name="scanner_frame">#00FF00</color>
+    <color name="scanner_corner">#FF9800</color>
+    
+    <!-- Cores de fundo adicionais -->
+    <color name="background_light">#FAFAFA</color>
+    <color name="background_dark">#303030</color>
+    
+    <!-- Cores para scanner automático -->
+    <color name="scanner_active">#4CAF50</color>
+    <color name="scanner_inactive">#9E9E9E</color>
+    
+    <!-- Cores para botões desabilitados -->
+    <color name="button_disabled">#BDBDBD</color>
+    <color name="button_disabled_text">#757575</color>
+    
+    <!-- Cores para progresso -->
+    <color name="progress_background">#E0E0E0</color>
+    <color name="progress_active">#4CAF50</color>
+    
+    <!-- Cores para blocos -->
+    <color name="bloco_matematica">#2196F3</color>
+    <color name="bloco_portugues">#FF9800</color>
+    <color name="bloco_completo">#4CAF50</color>
+    
+    <!-- Cores para status -->
+    <color name="status_detecting">#FFC107</color>
+    <color name="status_complete">#4CAF50</color>
+    <color name="status_error">#F44336</color>
+    
+</resources> 

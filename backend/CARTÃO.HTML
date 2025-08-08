@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação Diagnóstica - Santa Quitéria do Maranhão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos gerais para o corpo da página */
+        body {
+            font-family: 'Roboto', sans-serif; /* Define a fonte principal */
+            margin: 0; /* Remove margens padrão */
+            padding: 20px; /* Adiciona preenchimento ao redor do conteúdo */
+            background-color: #f4f7f6; /* Cor de fundo suave */
+            color: #333; /* Cor do texto padrão */
+            display: flex; /* Habilita flexbox para centralizar o conteúdo */
+            flex-direction: column; /* Organiza os itens em coluna */
+            align-items: center; /* Centraliza horizontalmente */
+        }
+
+        /* Contêiner principal do gabarito */
+        .container {
+            width: 100%; /* Ocupa a largura total disponível */
+            max-width: 794px; /* Largura aproximada de uma folha A4 em 96dpi para web */
+            background-color: #fff; /* Fundo branco para o gabarito */
+            padding: 25px; /* Preenchimento interno */
+            border-radius: 8px; /* Cantos arredondados */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave */
+            box-sizing: border-box; /* Inclui padding e borda na largura total */
+            line-height: 1.4;
+        }
+
+        /* Seção do cabeçalho da avaliação */
+        header {
+            text-align: center; /* Centraliza o texto */
+            margin-bottom: 25px; /* Espaço abaixo do cabeçalho */
+            padding-bottom: 15px; /* Preenchimento abaixo da linha */
+            border-bottom: 1px solid #ddd; /* Linha divisória */
+            position: relative; /* Necessário para posicionar a logo absolutamente */
+        }
+
+        header p {
+            margin: 3px 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .header-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #0056b3;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .eduplataforma {
+            font-size: 1em;
+            color: #777;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* Estilo para a logo */
+        .logo {
+            position: absolute; /* Posicionamento absoluto */
+            top: 0px; /* Alinha no topo */
+            right: 0px; /* Alinha à direita */
+            width: 80px; /* Largura da logo */
+            height: auto; /* Altura automática para manter proporção */
+            max-width: 100px; /* Largura máxima para não estourar em telas pequenas */
+        }
+
+        /* Seção de informações do aluno/professor */
+        .info-fields-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .info-field-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap; /* Permite quebrar linha em telas pequenas */
+        }
+
+        .info-field-item {
+            flex: 1; /* Ocupa o espaço disponível */
+            min-width: 180px; /* Largura mínima para o campo */
+            margin-right: 20px; /* Espaço entre os campos */
+        }
+
+        .info-field-item:last-child {
+            margin-right: 0;
+        }
+
+        .info-field-item label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 3px;
+            color: #444;
+            font-size: 0.9em;
+        }
+
+        .info-field-item input[type="text"] {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9em;
+            box-sizing: border-box;
+        }
+
+        /* Contêiner principal da seção do aplicador */
+        .aplicador-container {
+            background-color: #f0f3f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .aplicador-container h3 {
+            margin-top: 0;
+            color: #0056b3;
+            font-size: 1.1em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        /* Contêiner para os dois blocos do aplicador */
+        .aplicador-blocks-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Duas colunas de largura igual */
+            gap: 15px; /* Espaço entre os blocos */
+        }
+
+        /* Estilo para cada bloco interno do aplicador */
+        .aplicador-block-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .aplicador-instructions p {
+            margin: 5px 0;
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .aplicador-checkboxes label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .aplicador-checkboxes input[type="checkbox"] {
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* Título do bloco de linguagem */
+        .block-title {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #0056b3;
+            text-transform: uppercase;
+        }
+
+        /* Seção de folhas de respostas */
+        .answer-sheets-section {
+            display: flex; /* Mudança: Usando flexbox para os blocos de resposta */
+            justify-content: center; /* Centraliza os blocos horizontalmente */
+            gap: 20px; /* Espaçamento entre os blocos */
+            flex-wrap: wrap; /* Permite que os blocos quebrem linha em telas pequenas */
+        }
+
+        .answer-block {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+            width: 280px; /* Defina uma largura fixa para cada bloco */
+            flex-shrink: 0; /* Impede que o bloco encolha além da sua largura definida */
+            box-sizing: border-box; /* Garante que padding e borda estejam incluídos na largura */
+        }
+
+        .answer-block h2 {
+            background-color: #eee;
+            padding: 10px;
+            margin: 0;
+            font-size: 1em;
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+            color: #333;
+        }
+
+        .questions-list {
+            padding: 15px 10px; /* Preenchimento interno */
+        }
+
+        .question-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px; /* Espaço entre as questões */
+            border-bottom: 1px dashed #f0f0f0; /* Linha sutil entre questões */
+            padding-bottom: 8px;
+        }
+
+        .question-item:last-child {
+            border-bottom: none; /* Remove a linha da última questão */
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question-number {
+            font-weight: bold;
+            margin-right: 15px;
+            width: 25px; /* Largura fixa para alinhar os números */
+            text-align: right;
+            flex-shrink: 0; /* Impede que o número encolha */
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .options-container {
+            display: flex;
+            /* Removido flex-grow para que o contêiner de opções não se expanda */
+            /* justify-content: flex-start; */ /* Removido, não necessário com largura fixa */
+            align-items: center; /* Garante alinhamento vertical */
+            /* Não precisamos de max-width aqui, a largura do answer-block já restringe */
+        }
+
+        .option-wrapper {
+            /* Este rótulo age como o círculo clicável */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px; /* Tamanho do círculo */
+            height: 30px;
+            border: 1px solid #333; /* Borda do círculo */
+            border-radius: 50%; /* Torna-o circular */
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            margin-right: 8px; /* Adiciona margem à direita de cada opção para espaçamento */
+        }
+
+        .option-wrapper:last-child {
+            margin-right: 0; /* Remove a margem da última opção */
+        }
+
+        .option-wrapper input[type="radio"] {
+            display: none; /* Esconde o radio button padrão */
+        }
+
+        .option-label-text {
+            /* Este span contém a letra (A, B, C, D) */
+            font-size: 0.9em;
+            font-weight: bold;
+            color: #333; /* Cor do texto padrão */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%; /* Preenche a largura total do pai */
+            height: 100%; /* Preenche a altura total do pai */
+            border-radius: 50%; /* Mantém o formato circular */
+            /* No checked state, background and color will change */
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Estilo quando o radio button é marcado */
+        .option-wrapper input[type="radio"]:checked + .option-label-text {
+            background-color: #333; /* Preenche com preto */
+            color: #fff; /* Texto branco */
+            border-color: #333; /* Borda preta */
+        }
+
+        /* Efeito de hover sobre o círculo */
+        .option-wrapper:hover {
+            border-color: #0056b3; /* Borda azul ao passar o mouse */
+        }
+
+        /* Estilo de foco para acessibilidade */
+        .option-wrapper input[type="radio"]:focus + .option-label-text {
+            outline: 2px solid #007bff;
+            outline-offset: 2px;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .info-field-row {
+                flex-direction: column; /* Empilha campos em telas menores */
+            }
+            .info-field-item {
+                margin-right: 0;
+                margin-bottom: 15px; /* Mais espaço entre campos empilhados */
+            }
+            .answer-sheets-section {
+                flex-direction: column; /* Blocos de resposta empilham em telas menores */
+                align-items: center; /* Centraliza os blocos empilhados */
+            }
+            .header-title {
+                font-size: 1.5em;
+            }
+            .question-number {
+                width: 20px; /* Reduz um pouco para telas menores */
+            }
+            .option-wrapper {
+                width: 28px;
+                height: 28px;
+            }
+            .aplicador-blocks-wrapper {
+                grid-template-columns: 1fr; /* Em telas menores, os blocos do aplicador também empilham */
+            }
+            .aplicador-block-item {
+                margin-bottom: 15px; /* Adiciona espaço entre blocos empilhados */
+            }
+            .aplicador-block-item:last-child {
+                margin-bottom: 0;
+            }
+            .logo {
+                width: 60px; /* Reduz o tamanho da logo em telas menores */
+                top: 5px;
+                right: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            header p, .eduplataforma, .aplicador-instructions p, .aplicador-checkboxes label {
+                font-size: 0.8em;
+            }
+            .info-field-item input[type="text"] {
+                font-size: 0.85em;
+            }
+        }
+
+        /* Estilos para IMPRESSÃO (Folha A4) */
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: #fff; /* Fundo branco para impressão */
+            }
+            .container {
+                box-shadow: none; /* Remove sombra */
+                border-radius: 0; /* Remove cantos arredondados */
+                margin: 0; /* Remove qualquer margem externa */
+                padding: 15mm; /* Margens padrão para A4, ajuste conforme necessário */
+                width: 210mm; /* Largura da folha A4 em milímetros */
+                max-width: 210mm;
+                min-height: 287mm; /* Altura da folha A4 em milímetros (ajustado para caber bem) */
+            }
+            header, .info-fields-section, .aplicador-container, .block-title, .answer-sheets-section {
+                margin-bottom: 8mm; /* Reduz margens entre seções para impressão */
+            }
+            /* Remove estilos desnecessários para impressão para economizar tinta */
+            .aplicador-container, .aplicador-block-item, .answer-block {
+                border: 1px solid #ccc; /* Garante que as bordas sejam visíveis */
+                background-color: transparent; /* Sem cores de fundo */
+                box-shadow: none;
+            }
+            .answer-block h2 {
+                background-color: #eee; /* Mantém o fundo do título do bloco levemente cinza */
+            }
+            .logo {
+                position: absolute;
+                top: 5mm; /* Posicionamento em milímetros para impressão */
+                right: 5mm;
+                width: 20mm; /* Tamanho apropriado para impressão */
+                max-width: 20mm;
+            }
+            /* Garantir que as linhas divisórias e checkboxes sejam visíveis */
+            .info-fields-section, .aplicador-instructions, .question-item {
+                border-bottom: 1px dashed #e0e0e0;
+                padding-bottom: 5px;
+            }
+            .aplicador-checkboxes label {
+                border: 1px solid #ccc; /* Bordas para os checkboxes */
+                padding: 3px 5px;
+                margin-bottom: 5px;
+                border-radius: 3px;
+                display: flex;
+                align-items: center;
+            }
+            .answer-sheets-section {
+                flex-direction: row; /* Blocos de resposta voltam a ser linha na impressão */
+                flex-wrap: nowrap; /* Impede quebra de linha na impressão */
+                justify-content: space-around; /* Distribui o espaço entre os blocos */
+            }
+            .answer-block {
+                width: auto; /* Deixa o navegador ajustar a largura para caber bem na página A4 */
+                margin: 0 5mm; /* Espaçamento lateral para impressão */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <!-- Logo no canto superior direito -->
+            <img src="https://placehold.co/80x80/cccccc/333333?text=LOGO" alt="Logo da Escola" class="logo">
+            
+            <p>Escola</p>
+            <p>Sistema Municipal de Avaliação e Monitoramento da Aprendizagem</p>
+            <p>UEB CONEGO NESTOR CUNHA</p>
+            <h1 class="header-title">AVALIAÇÃO DIAGNÓSTICA/2025</h1>
+            <p class="eduplataforma">EduPlataforma Sistema inteligente para gerenciar cartão resposta</p>
+        </header>
+
+        <div class="info-fields-section">
+            <div class="info-field-row">
+                <div class="info-field-item">
+                    <label for="aluno">Nome completo do(a) aluno(a) legível:</label>
+                    <input type="text" id="aluno" name="aluno" value="ADRIANO SOUSA DA CONCEICAO">
+                </div>
+                <div class="info-field-item">
+                    <label for="professor">Professor(a):</label>
+                    <input type="text" id="professor" name="professor">
+                </div>
+            </div>
+            <div class="info-field-row">
+                <div class="info-field-item">
+                    <label for="serie">Série / Turma:</label>
+                    <input type="text" id="serie" name="serie" value="8º Ano / 8º ANO A MATUTINO">
+                </div>
+                <div class="info-field-item">
+                    <label for="turno">Turno:</label>
+                    <input type="text" id="turno" name="turno">
+                </div>
+            </div>
+        </div>
+
+        <div class="aplicador-container">
+            <h3>PARA USO DO(A) APLICADOR(A)</h3>
+            <div class="aplicador-blocks-wrapper">
+                <div class="aplicador-block-item">
+                    <div class="aplicador-instructions">
+                        <p>MUITA ATENÇÃO PARA AS INSTRUÇÕES:</p>
+                        <p>1. Não rasure a folha de respostas;</p>
+                        <p>2. Marque apenas 1 resposta por questão;</p>
+                        <p>3. Preencha conforme o exemplo ao lado:</p>
+                    </div>
+                </div>
+                <div class="aplicador-block-item">
+                    <div class="aplicador-checkboxes">
+                        <label><input type="checkbox"> Aluno ausente.</label>
+                        <label><input type="checkbox"> Aluno não preencheu a folha de respostas.</label>
+                        <label><input type="checkbox"> Aluno precisou de auxílio para o preencher.</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="block-title">BLOCO DE LÍNGUA PORTUGUESA</div>
+
+        <div class="answer-sheets-section">
+            <div class="answer-block">
+                <h2>BLOCO 01</h2>
+                <div class="questions-list">
+                    <!-- Questão 1 -->
+                    <div class="question-item">
+                        <span class="question-number">1</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q1" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q1" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q1" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q1" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 2 -->
+                    <div class="question-item">
+                        <span class="question-number">2</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q2" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q2" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q2" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q2" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 3 -->
+                    <div class="question-item">
+                        <span class="question-number">3</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q3" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q3" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q3" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q3" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 4 -->
+                    <div class="question-item">
+                        <span class="question-number">4</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q4" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q4" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q4" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q4" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 5 -->
+                    <div class="question-item">
+                        <span class="question-number">5</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q5" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q5" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q5" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q5" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 6 -->
+                    <div class="question-item">
+                        <span class="question-number">6</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q6" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q6" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q6" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q6" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 7 -->
+                    <div class="question-item">
+                        <span class="question-number">7</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q7" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q7" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q7" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q7" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 8 -->
+                    <div class="question-item">
+                        <span class="question-number">8</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q8" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q8" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q8" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q8" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 9 -->
+                    <div class="question-item">
+                        <span class="question-number">9</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q9" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q9" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q9" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q9" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 10 -->
+                    <div class="question-item">
+                        <span class="question-number">10</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q10" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q10" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q10" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q10" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 11 -->
+                    <div class="question-item">
+                        <span class="question-number">11</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q11" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q11" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q11" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q11" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 12 -->
+                    <div class="question-item">
+                        <span class="question-number">12</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q12" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q12" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q12" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q12" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="answer-block">
+                <h2>BLOCO 02</h2>
+                <div class="questions-list">
+                    <!-- Questão 13 (continuação do bloco 1, com numeração própria para o bloco 2 no gabarito, como no PDF) -->
+                    <div class="question-item">
+                        <span class="question-number">1</span> <!-- No PDF, o Bloco 2 recomeça a numeração visualmente -->
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q13" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q13" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q13" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q13" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 14 -->
+                    <div class="question-item">
+                        <span class="question-number">2</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q14" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q14" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q14" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q14" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 15 -->
+                    <div class="question-item">
+                        <span class="question-number">3</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q15" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q15" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q15" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q15" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 16 -->
+                    <div class="question-item">
+                        <span class="question-number">4</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q16" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q16" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q16" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q16" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 17 -->
+                    <div class="question-item">
+                        <span class="question-number">5</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q17" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q17" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q17" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q17" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 18 -->
+                    <div class="question-item">
+                        <span class="question-number">6</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q18" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q18" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q18" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q18" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 19 -->
+                    <div class="question-item">
+                        <span class="question-number">7</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q19" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q19" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q19" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q19" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 20 -->
+                    <div class="question-item">
+                        <span class="question-number">8</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q20" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q20" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q20" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q20" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 21 -->
+                    <div class="question-item">
+                        <span class="question-number">9</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q21" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q21" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q21" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q21" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 22 -->
+                    <div class="question-item">
+                        <span class="question-number">10</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q22" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q22" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q22" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q22" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 23 -->
+                    <div class="question-item">
+                        <span class="question-number">11</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q23" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q23" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q23" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q23" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Questão 24 -->
+                    <div class="question-item">
+                        <span class="question-number">12</span>
+                        <div class="options-container">
+                            <label class="option-wrapper">
+                                <input type="radio" name="q24" value="a">
+                                <span class="option-label-text">A</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q24" value="b">
+                                <span class="option-label-text">B</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q24" value="c">
+                                <span class="option-label-text">C</span>
+                            </label>
+                            <label class="option-wrapper">
+                                <input type="radio" name="q24" value="d">
+                                <span class="option-label-text">D</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

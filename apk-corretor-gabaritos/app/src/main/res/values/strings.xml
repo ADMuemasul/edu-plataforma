@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">EDU Corretor</string>
+    
+    <!-- Login -->
+    <string name="login_title">EDU PLATAFORMA</string>
+    <string name="login_subtitle">Corretor de Gabaritos</string>
+    <string name="email_hint">E-mail</string>
+    <string name="password_hint">Senha</string>
+    <string name="login_button">Entrar</string>
+    <string name="login_loading">Entrando...</string>
+    <string name="login_error">Erro ao fazer login</string>
+    <string name="login_invalid_credentials">E-mail ou senha incorretos</string>
+    
+    <!-- Seleção de Contexto -->
+    <string name="context_title">Selecionar Contexto</string>
+    <string name="select_school">Selecionar Escola</string>
+    <string name="select_class">Selecionar Turma</string>
+    <string name="select_notebook">Selecionar Caderno</string>
+    <string name="select_block">Selecionar Bloco</string>
+    <string name="next_button">Próximo</string>
+    <string name="loading_schools">Carregando escolas...</string>
+    <string name="loading_classes">Carregando turmas...</string>
+    <string name="loading_notebooks">Carregando cadernos...</string>
+    <string name="loading_blocks">Carregando blocos...</string>
+    
+    <!-- Scanner -->
+    <string name="scanner_title">Escanear Gabarito</string>
+    <string name="scanner_instruction">Posicione o gabarito dentro do quadro</string>
+    <string name="capture_button">Capturar</string>
+    <string name="processing_image">Processando imagem...</string>
+    <string name="scanner_error">Erro ao processar imagem</string>
+    <string name="retry_button">Tentar Novamente</string>
+    
+    <!-- Resultados -->
+    <string name="results_title">Confirmar Resultados</string>
+    <string name="student_name">Nome do Aluno</string>
+    <string name="detected_answers">Respostas Detectadas</string>
+    <string name="question_number">Questão %d</string>
+    <string name="answer_option">Alternativa %s</string>
+    <string name="send_results">Enviar Resultados</string>
+    <string name="sending_results">Enviando...</string>
+    <string name="results_sent_success">Resultados enviados com sucesso!</string>
+    <string name="results_send_error">Erro ao enviar resultados</string>
+    
+    <!-- Histórico -->
+    <string name="history_title">Histórico</string>
+    <string name="no_history">Nenhum resultado encontrado</string>
+    <string name="sync_pending">Sincronização pendente</string>
+    <string name="synced">Sincronizado</string>
+    
+    <!-- Geral -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancelar</string>
+    <string name="error">Erro</string>
+    <string name="loading">Carregando...</string>
+    <string name="no_internet">Sem conexão com a internet</string>
+    <string name="server_error">Erro no servidor</string>
+    <string name="logout">Sair</string>
+    <string name="camera_permission_required">Permissão de câmera necessária</string>
+    <string name="storage_permission_required">Permissão de armazenamento necessária</string>
+    
+</resources> 

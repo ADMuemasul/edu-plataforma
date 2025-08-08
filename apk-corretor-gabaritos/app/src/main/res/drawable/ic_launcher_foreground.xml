@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Capelo de formatura (topo) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,25 L68,35 L54,40 L40,35 Z"/>
+    
+    <!-- Base do capelo -->
+    <path
+        android:fillColor="#F4F8FA"
+        android:pathData="M40,35 Q47,42 54,35 Q61,42 68,35 Q61,38 54,38 Q47,38 40,35 Z"/>
+    
+    <!-- Borla do capelo (círculo convertido para path) -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M69,32 A3,3 0 1,1 75,32 A3,3 0 1,1 69,32 Z"/>
+    
+    <!-- Linha da borla -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M68,35 L72,32 L72,38"
+        android:strokeWidth="1.5"
+        android:strokeColor="#4CAF50"/>
+    
+    <!-- Texto "EDU" moderno -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,48 L40,48 L40,50 L34,50 L34,52 L38,52 L38,54 L34,54 L34,56 L40,56 L40,58 L32,58 Z"/>
+    <!-- D -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,48 L46,48 Q50,48 50,53 Q50,58 46,58 L42,58 Z M44,50 L44,56 L46,56 Q48,56 48,53 Q48,50 46,50 Z"/>
+    <!-- U -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,48 L52,54 Q52,58 56,58 Q60,58 60,54 L60,48 L58,48 L58,54 Q58,56 56,56 Q54,56 54,54 L54,48 Z"/>
+    
+    <!-- Scanner/Câmera (retângulo convertido para path) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,62 L64,62 Q66,62 66,64 L66,74 Q66,76 64,76 L44,76 Q42,76 42,74 L42,64 Q42,62 44,62 Z"/>
+    
+    <!-- Lente da câmera (círculo convertido para path) -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M50,69 A4,4 0 1,1 58,69 A4,4 0 1,1 50,69 Z"/>
+    
+    <!-- Linha de scan -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M46,69 L62,69"
+        android:strokeWidth="1"
+        android:strokeColor="#4CAF50"/>
+    
+    <!-- Pontos de scan (círculos convertidos para paths) -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M47,66 A1,1 0 1,1 49,66 A1,1 0 1,1 47,66 Z"/>
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M59,66 A1,1 0 1,1 61,66 A1,1 0 1,1 59,66 Z"/>
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M47,72 A1,1 0 1,1 49,72 A1,1 0 1,1 47,72 Z"/>
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M59,72 A1,1 0 1,1 61,72 A1,1 0 1,1 59,72 Z"/>
+    
+    <!-- Gabarito estilizado (retângulo convertido para path) -->
+    <path
+        android:fillColor="#F4F8FA"
+        android:pathData="M38,78 L70,78 Q72,78 72,80 L72,96 Q72,98 70,98 L38,98 Q36,98 36,96 L36,80 Q36,78 38,78 Z"/>
+    
+    <!-- Linhas do gabarito -->
+    <path
+        android:fillColor="#BDC3C7"
+        android:pathData="M40,82 L68,82 M40,85 L68,85 M40,88 L68,88 M40,91 L68,91 M40,94 L68,94"
+        android:strokeWidth="0.8"
+        android:strokeColor="#BDC3C7"/>
+    
+    <!-- Círculos preenchidos (marcações) convertidos para paths -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M40.5,82 A1.5,1.5 0 1,1 43.5,82 A1.5,1.5 0 1,1 40.5,82 Z"/>
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M48.5,85 A1.5,1.5 0 1,1 51.5,85 A1.5,1.5 0 1,1 48.5,85 Z"/>
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M56.5,88 A1.5,1.5 0 1,1 59.5,88 A1.5,1.5 0 1,1 56.5,88 Z"/>
+    
+</vector>

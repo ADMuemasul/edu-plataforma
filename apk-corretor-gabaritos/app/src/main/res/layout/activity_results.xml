@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#f8f9fa">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📊 Resultados do Escaneamento"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#2c3e50" />
+
+            <Button
+                android:id="@+id/btn_voltar"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="◀ VOLTAR"
+                android:textSize="11sp"
+                android:background="@drawable/button_secondary"
+                android:textColor="#e74c3c"
+                android:padding="8dp" />
+
+        </LinearLayout>
+
+        <!-- Contexto -->
+        <TextView
+            android:id="@+id/tv_contexto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📍 Contexto carregando..."
+            android:textSize="14sp"
+            android:textColor="#7f8c8d"
+            android:background="@drawable/info_background"
+            android:padding="12dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Card de Resultados -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="24dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📋 Detalhes do Escaneamento"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#2c3e50"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/tv_resultados"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Carregando resultados..."
+                android:textSize="14sp"
+                android:textColor="#34495e"
+                android:lineSpacingMultiplier="1.4"
+                android:fontFamily="monospace"
+                android:background="#f8f9fa"
+                android:padding="16dp" />
+
+        </LinearLayout>
+
+        <!-- Botões de Ação -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🎯 Próximas Ações"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#2c3e50"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Enviar Resultados -->
+            <Button
+                android:id="@+id/btn_enviar_resultados"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="📤 ENVIAR PARA EDU PLATAFORMA"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:background="@drawable/button_primary"
+                android:textColor="#ffffff"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Novo Escaneamento -->
+            <Button
+                android:id="@+id/btn_novo_escaneamento"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="📱 NOVO ESCANEAMENTO"
+                android:textSize="14sp"
+                android:background="@drawable/button_secondary"
+                android:textColor="#3498db"
+                android:layout_marginBottom="12dp" />
+
+        </LinearLayout>
+
+        <!-- Informações -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ℹ️ Os resultados podem ser enviados diretamente para o sistema EDU PLATAFORMA ou você pode realizar um novo escaneamento."
+            android:textSize="12sp"
+            android:textColor="#95a5a6"
+            android:background="@drawable/info_background"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:lineSpacingMultiplier="1.3" />
+
+    </LinearLayout>
+
+</ScrollView> 

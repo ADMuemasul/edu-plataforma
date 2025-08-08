@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    
+    <!-- Fundo do ícone -->
+    <path
+        android:fillColor="#40FFFFFF"
+        android:pathData="M8,8 L40,8 Q44,8 44,12 L44,36 Q44,40 40,40 L8,40 Q4,40 4,36 L4,12 Q4,8 8,8 Z" />
+    
+    <!-- Moldura da câmera -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,16 L36,16 Q38,16 38,18 L38,30 Q38,32 36,32 L12,32 Q10,32 10,30 L10,18 Q10,16 12,16 Z" />
+    
+    <!-- Lente (círculo convertido para path) -->
+    <path
+        android:fillColor="@color/edu_accent"
+        android:pathData="M18,24 A6,6 0 1,1 30,24 A6,6 0 1,1 18,24 Z" />
+    
+    <!-- Linha de scan -->
+    <path
+        android:fillColor="@color/edu_accent"
+        android:pathData="M12,24 L36,24"
+        android:strokeWidth="2"
+        android:strokeColor="@color/edu_accent" />
+    
+    <!-- Cantos de foco -->
+    <path
+        android:fillColor="@color/edu_accent"
+        android:pathData="M6,6 L6,12 L8,12 L8,8 L12,8 L12,6 Z" />
+    <path
+        android:fillColor="@color/edu_accent"
+        android:pathData="M42,6 L36,6 L36,8 L40,8 L40,12 L42,12 Z" />
+    <path
+        android:fillColor="@color/edu_accent"
+        android:pathData="M6,42 L12,42 L12,40 L8,40 L8,36 L6,36 Z" />
+    <path
+        android:fillColor="@color/edu_accent"
+        android:pathData="M42,42 L42,36 L40,36 L40,40 L36,40 L36,42 Z" />
+</vector> 

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Estado desabilitado -->
+    <item android:state_enabled="false">
+        <shape>
+            <solid android:color="@color/button_disabled" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    
+    <!-- Estado pressionado -->
+    <item android:state_pressed="true">
+        <shape>
+            <gradient
+                android:startColor="#2E7D32"
+                android:endColor="@color/edu_success"
+                android:angle="135"
+                android:type="linear" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    
+    <!-- Estado normal -->
+    <item>
+        <shape>
+            <gradient
+                android:startColor="@color/edu_success"
+                android:endColor="#2E7D32"
+                android:angle="135"
+                android:type="linear" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</selector> 

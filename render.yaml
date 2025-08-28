@@ -2,8 +2,8 @@ services:
   - type: web
     name: edu-plataforma
     env: python
-    buildCommand: "pip install -r requirements.txt"
-    startCommand: "cd backend && python servidor.py"
+    buildCommand: "pip install -r backend/requirements-render.txt"
+    startCommand: "cd backend && gunicorn run_production:app --bind 0.0.0.0:$PORT --workers 2 --timeout 300"
     plan: free
     envVars:
       - key: FLASK_ENV
@@ -14,9 +14,16 @@ services:
         fromDatabase:
           name: eduplataforma-db
           property: connectionString
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+      - key: PORT
+        value: "10000"
+    healthCheckPath: "/"
+    autoDeploy: true
 
 databases:
   - name: eduplataforma-db
     databaseName: eduplataforma
     user: eduuser
-    plan: free 
+    plan: free
+    ipAllowList: [] 
